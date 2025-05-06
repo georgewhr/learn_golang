@@ -15,9 +15,6 @@ heapifyDown()
 
 
 
-
-
-
 */
 
 type MinHeap struct {
@@ -27,7 +24,7 @@ type MinHeap struct {
 }
 
 func MinHeapConstructor(cap int) *MinHeap {
-	return &MinHeap{size: 0, cap: cap, backingArr: make([]int, cap)}
+	return &MinHeap{size: 0, cap: cap, backingArr: make([]int, 0)}
 }
 
 /*
@@ -36,12 +33,10 @@ Insert value to the array,
 2.perform heapifyup
 */
 func (this *MinHeap) InsertVal(val int) int {
-	if this.size == this.cap {
-		return -1
-	}
 
-	this.backingArr[this.size] = val
+	this.backingArr = append(this.backingArr, val)
 	this.heapifyUp()
+	this.size++
 	return 0
 
 }
@@ -76,9 +71,12 @@ func (this *MinHeap) heapifyDown(currentIndex int, endIndex int) {
 	leftChildIndex := 2*currentIndex + 1
 	for leftChildIndex <= endIndex {
 		rightChildIndex := 2*currentIndex + 2
+		if rightChildIndex > endIndex {
+			rightChildIndex = -1
+		}
 		indexToSwap := leftChildIndex
 
-		if this.backingArr[rightChildIndex] > this.backingArr[leftChildIndex] {
+		if rightChildIndex != -1 && this.backingArr[rightChildIndex] < this.backingArr[leftChildIndex] {
 			indexToSwap = rightChildIndex
 		}
 
@@ -86,6 +84,8 @@ func (this *MinHeap) heapifyDown(currentIndex int, endIndex int) {
 			this.swap(indexToSwap, currentIndex)
 			currentIndex = indexToSwap
 			leftChildIndex = currentIndex*2 + 1
+		} else {
+			return
 		}
 
 	}
@@ -101,7 +101,7 @@ Add value
 func (this *MinHeap) heapifyUp() {
 	currentIndex := len(this.backingArr) - 1
 	parentIndex := (currentIndex - 1) / 2
-	for currentIndex > 0 && this.backingArr[parentIndex] < this.backingArr[currentIndex] {
+	for currentIndex > 0 && this.backingArr[parentIndex] > this.backingArr[currentIndex] {
 		this.swap(currentIndex, parentIndex)
 		currentIndex = parentIndex
 		parentIndex = (currentIndex - 1) / 2
