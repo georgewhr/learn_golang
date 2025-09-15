@@ -1,4 +1,5 @@
 package main
+//g
 
 import (
 	"container/heap"
@@ -46,6 +47,9 @@ func test123(arr []int) {
 }
 
 func main() {
+
+	t := add1(3)
+	print(t)
 
 	// t := []int{4, 9}
 
@@ -9226,21 +9230,21 @@ func islandPerimeter2(grid [][]int) int {
 
 }
 
-func checkIfLexicographical(words []string, order string) bool {
+// func checkIfLexicographical(words []string, order string) bool {
 
-	if len(words) <= 1 {
-		return true
-	}
+// 	if len(words) <= 1 {
+// 		return true
+// 	}
 
-	index := 0
-	for i := 1; i < len(words); i++ {
-		preWord := words[i-1]
-		currWord := words[i]
+// 	index := 0
+// 	for i := 1; i < len(words); i++ {
+// 		preWord := words[i-1]
+// 		currWord := words[i]
 
-	}
+// 	}
 
-}
+// }
 
-func isAlienSorted(words []string, order string) bool {
+// func isAlienSorted(words []string, order string) bool {
 
-}
+// }
